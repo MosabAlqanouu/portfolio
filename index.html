@@ -707,8 +707,7 @@ const vid=document.getElementById('heroVid'),htc=document.getElementById('htc');
 render();sizeWork();onScroll();
 const cnt=document.getElementById('count'),bar=document.getElementById('lbar'),ltc=document.getElementById('ltc');
 let pct=0,loaded=false;const t0=performance.now();
-addEventListener('load',()=>loaded=true);
-vid.addEventListener('canplay',()=>{},{once:true});
+Promise.all([document.fonts?document.fonts.ready:0,new Promise(r=>{vid.readyState>2?r():vid.addEventListener('canplay',r,{once:true})})]).then(()=>loaded=true);
 (function load(){
   const el=performance.now()-t0;
   const target=loaded?100:Math.min(92,el/22);
@@ -718,7 +717,7 @@ vid.addEventListener('canplay',()=>{},{once:true});
   setTimeout(()=>{document.getElementById('loader').classList.add('out');document.body.classList.remove('loading');document.body.classList.add('ready');vid.play().catch(()=>{});sizeWork();onScroll();
     setTimeout(()=>document.getElementById('loader').remove(),1300);},250);
 })();
-setTimeout(()=>loaded=true,6000);
+setTimeout(()=>loaded=true,3500);
 </script>
 </body>
 </html>
