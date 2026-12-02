@@ -7,7 +7,7 @@
 <meta name="description" content="Mosab Alqanou — Video Production Specialist & Full Stack Developer from Gaza. Stories told frame by frame.">
 <meta property="og:title" content="Mosab Alqanou — Frame by Frame">
 <meta property="og:description" content="Video Production Specialist & Full Stack Developer from Gaza.">
-<meta property="og:image" content="images/reel-poster.jpg">
+<meta property="og:image" content="images/f8.jpg">
 <meta name="theme-color" content="#060606">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -386,34 +386,6 @@ footer .av .dot{background:var(--ok);box-shadow:0 0 10px var(--ok)}
   <div class="bigline wide" id="bigline"></div>
 </section>
 
-<!-- REEL -->
-<section id="reel">
-  <div class="wrap">
-    <div class="reel-head">
-      <div>
-        <div class="label mono">Showreel · 2026</div>
-        <h2 class="h2 wide">THE <span class="it" style="color:var(--ember)">reel</span></h2>
-      </div>
-      <p data-t="reel_p"></p>
-    </div>
-    <div class="player reveal" id="player" data-src="media/showreel.mp4">
-      <div class="pv"><img src="images/reel-poster.jpg" alt="Showreel"></div>
-      <div class="shade"></div>
-      <div class="rec-ui mono">
-        <div class="l"><span class="dot"></span>REC</div>
-        <div class="r">01:00 · 16:9</div>
-        <div class="bt"><span>MOSAB ALQANOU</span><span>GAZA — 2023 → 2026</span></div>
-      </div>
-      <div class="playbtn" id="playbtn"><div><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>Play<br>reel</div></div>
-    </div>
-    <div class="reel-facts reveal">
-      <div><b>3,000+</b><span data-t="rf1"></span></div>
-      <div><b>16:9 · 9:16</b><span data-t="rf2"></span></div>
-      <div><b>AR · EN · TR</b><span data-t="rf3"></span></div>
-    </div>
-  </div>
-</section>
-
 <!-- WORK -->
 <section id="work">
   <div class="hpin">
@@ -432,7 +404,6 @@ footer .av .dot{background:var(--ok);box-shadow:0 0 10px var(--ok)}
           <h3 data-t="w1t"></h3>
           <p data-t="w1p"></p>
           <div class="chips"><span>Premiere Pro</span><span>After Effects</span><span>iPhone 16 Pro Max</span><span>AR · TR</span></div>
-          <a class="go" href="#reel" data-t="w1b"></a>
         </div>
       </article>
       <article class="card">
@@ -640,16 +611,6 @@ function bindHover(){
   document.querySelectorAll('.svc').forEach(el=>el.onmousemove=e=>{const r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px');});
 }
 
-// player
-const player=document.getElementById('player'),pbtn=document.getElementById('playbtn');
-player.addEventListener('mousemove',e=>{if(matchMedia('(hover:none)').matches)return;const r=player.getBoundingClientRect();pbtn.style.left=(e.clientX-r.left)+'px';pbtn.style.top=(e.clientY-r.top)+'px';});
-player.addEventListener('mouseleave',()=>{pbtn.style.left='50%';pbtn.style.top='50%';});
-player.addEventListener('click',()=>{
-  if(player.classList.contains('playing'))return;
-  const v=document.createElement('video');v.src=player.dataset.src;v.controls=true;v.autoplay=true;v.playsInline=true;v.poster='images/reel-poster.jpg';
-  player.querySelector('.pv').replaceWith(v);player.classList.add('playing');cur.classList.remove('big');v.play().catch(()=>{});
-});
-
 // timecode
 function tc(t){const f=Math.floor(t*24)%24,s=Math.floor(t)%60,m=Math.floor(t/60)%60,h=Math.floor(t/3600);return [h,m,s,f].map(x=>String(x).padStart(2,'0')).join(':');}
 
@@ -688,7 +649,6 @@ function onScroll(){
   document.getElementById('wcount').textContent='0'+Math.min(4,1+Math.floor(wp*3.999));
   // nav active
   let cur2='home';['about','work','services','contact'].forEach(id=>{if(document.getElementById(id).getBoundingClientRect().top<vh*.45)cur2=id;});
-  if(document.getElementById('reel').getBoundingClientRect().top<vh*.45&&cur2==='about')cur2='work';
   document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur2));
 }
 addEventListener('scroll',()=>requestAnimationFrame(onScroll),{passive:true});
